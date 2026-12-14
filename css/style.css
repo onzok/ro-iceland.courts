@@ -1,0 +1,139 @@
+:root {
+  --blue: #02529c;
+  --red: #c8102e;
+  --ink: #12202e;
+  --muted: #4a5663;
+  --glacier: #edf1f4;
+  --paper: #ffffff;
+  --line: #cfd8df;
+
+  --band: clamp(1.6rem, 3.4vw, 2.8rem);
+  --vx: clamp(1.5rem, 11vw, 10rem);
+  --hy: 5.5rem;
+  --gutter: calc(var(--vx) + var(--band) + clamp(1.25rem, 3vw, 2.5rem));
+
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--glacier);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-underline-offset: 0.2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--paper); padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* ---------- Hero: the Icelandic cross is the page's structure ---------- */
+.hero {
+  position: relative;
+  min-height: 30rem;
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+}
+.band { position: absolute; display: block; }
+.wv { left: var(--vx); top: 0; bottom: 0; width: var(--band); background: #fff; }
+.wh { top: var(--hy); left: 0; right: 0; height: var(--band); background: #fff; }
+.rv { left: calc(var(--vx) + var(--band) * 0.3); top: 0; bottom: 0; width: calc(var(--band) * 0.4); background: var(--red); }
+.rh { top: calc(var(--hy) + var(--band) * 0.3); left: 0; right: 0; height: calc(var(--band) * 0.4); background: var(--red); }
+
+.nav {
+  position: absolute;
+  top: 0; right: 0;
+  height: var(--hy);
+  left: calc(var(--vx) + var(--band));
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem);
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+}
+.nav a { color: #fff; text-decoration: none; font-weight: 500; padding: .35rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: #fff; }
+.nav a:focus-visible { outline-color: #fff; }
+
+.hero-text {
+  padding: calc(var(--hy) + var(--band) + 3rem) clamp(1.25rem, 4vw, 3rem) 3.5rem var(--gutter);
+  max-width: 62rem;
+}
+h1 {
+  margin: 0;
+  font: 700 clamp(2.4rem, 7vw, 5rem)/1.02 var(--serif);
+  letter-spacing: -0.015em;
+}
+.hero-sub { margin: 1rem 0 0; font: 500 clamp(1.1rem, 2.2vw, 1.4rem)/1.3 var(--serif); }
+.hero-lead { margin: .75rem 0 0; max-width: 34rem; color: #d6e4f2; }
+
+/* ---------- Content column continues the vertical line ---------- */
+main { position: relative; padding-bottom: 2rem; }
+main::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--vx) + var(--band) / 2);
+  width: 1px; background: var(--blue); opacity: .35;
+}
+.block { padding: 4rem clamp(1.25rem, 4vw, 3rem) 1rem var(--gutter); max-width: 62rem; }
+h2 { margin: 0 0 .75rem; font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.15 var(--serif); letter-spacing: -0.01em; }
+h3 { margin: 2.5rem 0 .75rem; font: 700 1.35rem/1.25 var(--serif); }
+.lead { margin: 0 0 1.5rem; max-width: 40rem; color: var(--muted); }
+.note { margin: 1.5rem 0 0; font-size: .95rem; color: var(--muted); }
+
+.facts { margin: 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+
+.status { margin: 0 0 .5rem; font-size: .95rem; color: var(--muted); }
+.status.warn { color: #8a1c1c; }
+.count { font: 500 .95rem var(--sans); color: var(--muted); margin-left: .5rem; }
+
+/* ---------- Cases and releases ---------- */
+.cases, .releases { border-top: 1px solid var(--line); }
+details.case, details.release { background: var(--paper); border-bottom: 1px solid var(--line); border-left: 4px solid var(--blue); }
+details summary { list-style: none; cursor: pointer; padding: 1rem 3rem 1rem 1.1rem; position: relative; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: ""; position: absolute; right: 1.2rem; top: 1.35rem;
+  width: .6rem; height: .6rem; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue);
+  transform: rotate(45deg); transition: transform .2s;
+}
+details[open] summary::after { transform: rotate(-135deg); top: 1.6rem; }
+details summary:hover { background: #f6f9fb; }
+
+.case-title, .release-title { display: block; font: 700 1.1rem/1.35 var(--serif); }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .4rem; font-size: .9rem; color: var(--muted); align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; }
+.chip::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--dot, #8a97a3); }
+.chip[data-color="green"] { --dot: #2e7d4f; }
+.chip[data-color="yellow"] { --dot: #d9a400; }
+.chip[data-color="orange"] { --dot: #e07a1f; }
+.chip[data-color="red"] { --dot: #c8102e; }
+.chip[data-color="purple"] { --dot: #7b4bb3; }
+.chip[data-color="blue"] { --dot: #02529c; }
+.chip[data-color="sky"] { --dot: #2fa4d9; }
+.chip[data-color="lime"] { --dot: #7cb518; }
+.chip[data-color="pink"] { --dot: #d6558f; }
+.chip[data-color="black"] { --dot: #12202e; }
+
+.detail { padding: 0 1.1rem 1.25rem; max-width: 44rem; }
+.detail p { margin: 0 0 .9rem; }
+.detail .desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { padding: 1rem 0; color: var(--muted); }
+
+.foot { margin-top: 3rem; padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem var(--gutter); background: var(--ink); color: #c5d0da; font-size: .9rem; }
+.foot p { margin: 0; max-width: 40rem; }
+
+@media (max-width: 40rem) {
+  :root { --hy: 6.5rem; }
+  .nav { flex-wrap: wrap; align-content: center; gap: .25rem 1rem; }
+  .facts div { grid-template-columns: 1fr; gap: .15rem; }
+  .hero-text { padding-top: calc(var(--hy) + var(--band) + 2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  details summary::after { transition: none; }
+}
