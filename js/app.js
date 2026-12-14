@@ -2,14 +2,17 @@
   "use strict";
 
   // ---- Settings you may want to change ----
+  // HOW TO ADD A DOCKET: copy one { title, match } line inside "dockets" below, put a comma
+  // after the line before it, and change the two texts. "title" is the heading on the page.
+  // "match" is a piece of the Trello LIST name (any capitals, must be unique to that list).
+  // Optional: add  skip: 0  to a line if that list has no formatting cards at the top.
   var CONFIG = {
     boardId: "zn5Kh3Tq",                                   // the code in the Trello board link
     boardUrl: "https://trello.com/b/zn5Kh3Tq/reykjavik-district-court",
     skipTopCards: 2,                                       // the first cards of each list are board formatting, not cases
-    // "match" is part of the Trello list name (case-insensitive).
     dockets: [
-      { match: "alexander zok", mount: "docket-zok" },
-      { match: "jim hacker", mount: "docket-hacker" }
+      { title: "Alexander Zok's Docket", match: "alexander zok" },
+      { title: "Jim Hacker's Docket", match: "jim hacker" }
     ],
     snapshotFile: "data/docket.json",                      // saved copy, refreshed by the GitHub Action
     releasesFile: "data/releases.json",
@@ -66,27 +69,60 @@
     return d;
   }
 
+  function slug(t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+
+  // Builds one empty block per entry in CONFIG.dockets, so the page layout is
+  // the same for 1, 2 or 20 dockets and never depends on hand-written HTML.
+  function buildDocketShells() {
+    var grid = document.getElementById("docket-grid");
+    var jump = document.getElementById("docket-jump");
+    if (!grid) return false;
+    grid.textContent = "";
+    if (jump) { jump.textContent = ""; jump.hidden = CONFIG.dockets.length < 3; }
+    CONFIG.dockets.forEach(function (cfg, i) {
+      cfg.id = "docket-" + (slug(cfg.title) || "d") + "-" + (i + 1);
+      var sec = el("section", "docket");
+      sec.id = cfg.id;
+      sec.setAttribute("aria-labelledby", cfg.id + "-h");
+      var h = el("h2", "", cfg.title || "Docket");
+      h.id = cfg.id + "-h";
+      cfg.countEl = el("span", "count");
+      h.appendChild(cfg.countEl);
+      cfg.casesEl = el("div", "cases");
+      cfg.casesEl.appendChild(el("p", "empty", "Loading…"));
+      sec.appendChild(h);
+      sec.appendChild(cfg.casesEl);
+      grid.appendChild(sec);
+      if (jump) {
+        var a = el("a", "", cfg.title || "Docket");
+        a.href = "#" + cfg.id;
+        jump.appendChild(a);
+      }
+    });
+    return true;
+  }
+
   function renderDocket(cfg, lists) {
-    var mount = document.getElementById(cfg.mount);
-    if (!mount) return;
-    var count = document.getElementById(cfg.mount + "-count");
+    var mount = cfg.casesEl;
     mount.textContent = "";
-    var list = lists.filter(function (l) { return !l.closed && norm(l.name).indexOf(cfg.match) !== -1; })[0];
+    var key = norm(cfg.match);
+    var list = key && lists.filter(function (l) { return !l.closed && norm(l.name).indexOf(key) !== -1; })[0];
     if (!list) {
+      console.warn("Docket \"" + cfg.title + "\": no open Trello list contains \"" + cfg.match + "\".");
       mount.appendChild(el("p", "empty", "This docket was not found on the Trello board."));
-      if (count) count.textContent = "";
+      cfg.countEl.textContent = "";
       return;
     }
-    var cards = (list.cards || [])
-      .filter(function (c) { return !c.closed; })
-      .slice(CONFIG.skipTopCards);
-    if (count) count.textContent = "(" + cards.length + (cards.length === 1 ? " case)" : " cases)");
+    var skip = cfg.skip != null ? cfg.skip : CONFIG.skipTopCards;
+    var cards = (list.cards || []).filter(function (c) { return !c.closed; }).slice(skip);
+    cfg.countEl.textContent = cards.length + (cards.length === 1 ? " case" : " cases");
     if (!cards.length) mount.appendChild(el("p", "empty", "No cases are on this docket right now."));
     cards.forEach(function (c) { mount.appendChild(renderCase(c)); });
   }
 
   function loadDockets() {
     var status = document.getElementById("docket-status");
+    if (!buildDocketShells()) return;
     function show(lists, msg, warn) {
       CONFIG.dockets.forEach(function (cfg) { renderDocket(cfg, lists); });
       status.textContent = msg;
@@ -102,10 +138,8 @@
         status.textContent = "The dockets could not be loaded. Open the Trello board directly to see current cases.";
         status.className = "status warn";
         CONFIG.dockets.forEach(function (cfg) {
-          var m = document.getElementById(cfg.mount);
-          if (!m) return;
-          m.textContent = "";
-          m.appendChild(el("p", "empty", "Unavailable right now."));
+          cfg.casesEl.textContent = "";
+          cfg.casesEl.appendChild(el("p", "empty", "Unavailable right now."));
         });
       });
   }
@@ -198,6 +232,6 @@
       });
   }
 
-  if (document.getElementById("docket-status")) loadDockets();
+  if (document.getElementById("docket-grid")) loadDockets();
   loadReleases();
 })();
