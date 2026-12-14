@@ -4,77 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Héraðsdómur Reykjavíkur | Reykjavík District Court</title>
-  <meta name="description" content="Official website of the Reykjavík District Court of ro-Iceland: court information, public releases and current dockets.">
+  <meta name="description" content="Official website of the Reykjavík District Court of ro-Iceland.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="flagbar" aria-hidden="true"></div>
 
-  <header class="hero">
-    <span class="band wv" aria-hidden="true"></span>
-    <span class="band wh" aria-hidden="true"></span>
-    <span class="band rv" aria-hidden="true"></span>
-    <span class="band rh" aria-hidden="true"></span>
-
-    <nav class="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#dockets">Dockets</a>
-      <a href="#releases">Releases</a>
-    </nav>
-
-    <div class="hero-text">
-      <h1>Héraðsdómur Reykjavíkur</h1>
-      <p class="hero-sub">Reykjavík District Court of ro-Iceland</p>
-      <p class="hero-lead">Court information, public releases and the cases currently before each judge.</p>
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="brand" href="index.html">
+        <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><clipPath id="rc"><circle cx="24" cy="24" r="23"/></clipPath></defs><g clip-path="url(#rc)"><rect width="48" height="48" fill="#02529c"/><rect x="13" width="8" height="48" fill="#fff"/><rect y="20" width="48" height="8" fill="#fff"/><rect x="15.5" width="3" height="48" fill="#c8102e"/><rect y="22.5" width="48" height="3" fill="#c8102e"/></g></svg>
+        <span class="brand-text">
+          <span class="brand-name">Héraðsdómur Reykjavíkur</span>
+          <span class="brand-sub">Reykjavík District Court, ro-Iceland</span>
+        </span>
+      </a>
     </div>
+    <nav class="mainnav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="dockets.html">Dockets</a>
+        <a href="releases.html">Public releases</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section id="about" class="block">
-      <h2>About the Court</h2>
-      <p class="lead">The Reykjavík District Court hears cases at first instance in the capital. It decides civil disputes and criminal matters brought before it and publishes its decisions and notices on this site.</p>
-
-      <dl class="facts">
-        <div><dt>Court</dt><dd>Reykjavík District Court (Héraðsdómur Reykjavíkur)</dd></div>
-        <div><dt>President of the Court</dt><dd>[Your name here]</dd></div>
-        <div><dt>Sitting judges</dt><dd>Alexander Zok, Jim Hacker</dd></div>
-        <div><dt>Seat</dt><dd>Reykjavík, ro-Iceland</dd></div>
-        <div><dt>Bringing a case</dt><dd>[Explain how to file: Discord channel, form link, or who to contact]</dd></div>
-      </dl>
-
-      <p class="note">This is a roleplay court in a Roblox nation. It is not connected to the real Icelandic judiciary.</p>
+    <section class="intro">
+      <div class="wrap">
+        <h1>Reykjavík District Court</h1>
+        <p class="lead">The Court hears cases at first instance in the capital. Find out which cases are before each judge and read the Court's public releases.</p>
+        <div class="tiles">
+          <a class="tile" href="dockets.html">
+            <span class="tile-title">Dockets</span>
+            <span class="tile-text">The cases currently before each judge, taken from the Court's Trello board.</span>
+          </a>
+          <a class="tile" href="releases.html">
+            <span class="tile-title">Public releases</span>
+            <span class="tile-text">Judgments, notices and announcements, with attached PDF documents.</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section id="dockets" class="block">
-      <h2>Dockets</h2>
-      <p class="lead">Each judge's docket is read straight from the Court's Trello board, so it matches the board whenever you open this page.</p>
-      <p id="docket-status" class="status" role="status">Loading dockets…</p>
-
-      <div class="docket">
-        <h3>Alexander Zok's Docket <span class="count" id="docket-zok-count"></span></h3>
-        <div id="docket-zok" class="cases"></div>
+    <section class="block">
+      <div class="wrap">
+        <h2>About the Court</h2>
+        <p class="lead">The Reykjavík District Court decides civil disputes and criminal matters brought before it at first instance. It publishes its decisions and notices on this site.</p>
+        <dl class="facts">
+          <div><dt>Court</dt><dd>Reykjavík District Court (Héraðsdómur Reykjavíkur)</dd></div>
+          <div><dt>President of the Court</dt><dd>[Your name here]</dd></div>
+          <div><dt>Sitting judges</dt><dd>Alexander Zok, Jim Hacker</dd></div>
+          <div><dt>Seat</dt><dd>Reykjavík, ro-Iceland</dd></div>
+          <div><dt>Bringing a case</dt><dd>[Explain how to file: Discord channel, form link, or who to contact]</dd></div>
+        </dl>
       </div>
-
-      <div class="docket">
-        <h3>Jim Hacker's Docket <span class="count" id="docket-hacker-count"></span></h3>
-        <div id="docket-hacker" class="cases"></div>
-      </div>
-
-      <p class="note"><a href="https://trello.com/b/zn5Kh3Tq/reykjavik-district-court" rel="noopener">Open the full Trello board</a></p>
     </section>
 
-    <section id="releases" class="block">
-      <h2>Public Releases</h2>
-      <p class="lead">Judgments, notices and announcements from the Court, newest first.</p>
-      <div id="releases-list" class="releases"></div>
+    <section class="block alt">
+      <div class="wrap">
+        <h2>Latest public releases</h2>
+        <div id="latest-releases" class="releases"></div>
+        <p class="more"><a href="releases.html">All public releases</a></p>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Héraðsdómur Reykjavíkur, a roleplay institution of ro-Iceland. Not affiliated with the real Icelandic judiciary.</p>
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-h">Héraðsdómur Reykjavíkur</p>
+        <p>Reykjavík District Court of ro-Iceland</p>
+      </div>
+      <div>
+        <p class="foot-h">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dockets.html">Dockets</a></li>
+          <li><a href="releases.html">Public releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Notice</p>
+        <p>This is a roleplay court in a Roblox nation. It is not connected to the real Icelandic judiciary.</p>
+      </div>
+    </div>
   </footer>
 
   <script src="js/app.js"></script>

@@ -1,21 +1,23 @@
 [
   {
+    "id": "sample-announcement",
     "date": "2026-12-14",
     "type": "Announcement",
     "title": "Sample release: replace this with your first announcement",
-    "summary": "Each entry in data/releases.json appears here. Delete these two samples before you go live.",
+    "summary": "Every entry in data/releases.json appears on the Public releases page, and the latest three also appear on the home page. Delete these samples before you go live.",
     "body": [
-      "Add as many paragraphs as you like. Each string in the body list becomes one paragraph."
+      "Add as many paragraphs as you like. Each text in the body list becomes one paragraph under \"Read the full text\"."
     ]
   },
   {
+    "id": "sample-judgment",
     "date": "2026-12-10",
     "type": "Judgment",
     "case": "R-0001",
-    "title": "Sample release: example judgment",
-    "summary": "Use the type field for Judgment, Notice, Announcement and so on. The case field is optional.",
-    "body": [
-      "Paste the judgment text here, one paragraph per entry."
+    "title": "Sample release: judgment with a PDF attached",
+    "summary": "Attach one or more PDF files with the pdfs list. Put the files in the pdf folder.",
+    "pdfs": [
+      { "title": "Judgment in case R-0001", "file": "pdf/sample-judgment.pdf", "size": "2 KB" }
     ]
   }
 ]

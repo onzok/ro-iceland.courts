@@ -5,13 +5,15 @@
   var CONFIG = {
     boardId: "zn5Kh3Tq",                                   // the code in the Trello board link
     boardUrl: "https://trello.com/b/zn5Kh3Tq/reykjavik-district-court",
+    skipTopCards: 2,                                       // the first cards of each list are board formatting, not cases
     // "match" is part of the Trello list name (case-insensitive).
     dockets: [
       { match: "alexander zok", mount: "docket-zok" },
       { match: "jim hacker", mount: "docket-hacker" }
     ],
     snapshotFile: "data/docket.json",                      // saved copy, refreshed by the GitHub Action
-    releasesFile: "data/releases.json"
+    releasesFile: "data/releases.json",
+    latestOnHome: 3
   };
 
   var LIVE_URL = "https://api.trello.com/1/boards/" + CONFIG.boardId +
@@ -66,6 +68,7 @@
 
   function renderDocket(cfg, lists) {
     var mount = document.getElementById(cfg.mount);
+    if (!mount) return;
     var count = document.getElementById(cfg.mount + "-count");
     mount.textContent = "";
     var list = lists.filter(function (l) { return !l.closed && norm(l.name).indexOf(cfg.match) !== -1; })[0];
@@ -74,8 +77,10 @@
       if (count) count.textContent = "";
       return;
     }
-    var cards = (list.cards || []).filter(function (c) { return !c.closed; });
-    if (count) count.textContent = cards.length + (cards.length === 1 ? " case" : " cases");
+    var cards = (list.cards || [])
+      .filter(function (c) { return !c.closed; })
+      .slice(CONFIG.skipTopCards);
+    if (count) count.textContent = "(" + cards.length + (cards.length === 1 ? " case)" : " cases)");
     if (!cards.length) mount.appendChild(el("p", "empty", "No cases are on this docket right now."));
     cards.forEach(function (c) { mount.appendChild(renderCase(c)); });
   }
@@ -98,6 +103,7 @@
         status.className = "status warn";
         CONFIG.dockets.forEach(function (cfg) {
           var m = document.getElementById(cfg.mount);
+          if (!m) return;
           m.textContent = "";
           m.appendChild(el("p", "empty", "Unavailable right now."));
         });
@@ -105,36 +111,93 @@
   }
 
   // ---------- Releases ----------
+  function isPdf(path) { return /\.pdf(\?.*)?$/i.test(String(path || "")); }
+
+  function releaseNode(r, compact) {
+    var art = el("article", "release");
+    if (r.id) art.id = r.id;
+    art.appendChild(el("div", "release-date", fmtDate(r.date)));
+
+    var main = el("div", "release-main");
+    var h = el("h3");
+    if (compact) {
+      var link = el("a", "", r.title);
+      link.href = "releases.html" + (r.id ? "#" + r.id : "");
+      h.appendChild(link);
+    } else {
+      h.textContent = r.title;
+    }
+    main.appendChild(h);
+
+    var meta = el("div", "meta");
+    if (r.type) meta.appendChild(el("span", "tag", r.type));
+    if (r.case) meta.appendChild(el("span", "", "Case " + r.case));
+    if (meta.childNodes.length) main.appendChild(meta);
+
+    if (r.summary) main.appendChild(el("p", "", r.summary));
+
+    if (!compact) {
+      if (r.body && r.body.length) {
+        var det = el("details");
+        det.appendChild(el("summary", "", "Read the full text"));
+        var full = el("div", "fulltext");
+        r.body.forEach(function (para) { full.appendChild(el("p", "", para)); });
+        det.appendChild(full);
+        main.appendChild(det);
+      }
+      var pdfs = (r.pdfs || []).filter(function (f) { return f && isPdf(f.file); });
+      if (pdfs.length) {
+        var ul = el("ul", "files");
+        pdfs.forEach(function (f) {
+          var li = el("li");
+          var a = el("a");
+          a.href = f.file;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.appendChild(el("span", "pdf-badge", "PDF"));
+          a.appendChild(el("span", "name", f.title || f.file.split("/").pop()));
+          if (f.size) a.appendChild(el("span", "size", "(" + f.size + ")"));
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        main.appendChild(ul);
+      }
+    }
+    art.appendChild(main);
+    return art;
+  }
+
   function loadReleases() {
-    var mount = document.getElementById("releases-list");
+    var full = document.getElementById("releases-list");
+    var latest = document.getElementById("latest-releases");
+    if (!full && !latest) return;
     getJSON(CONFIG.releasesFile)
       .then(function (items) {
-        mount.textContent = "";
         items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-        if (!items.length) { mount.appendChild(el("p", "empty", "No releases have been published yet.")); return; }
-        items.forEach(function (r) {
-          var d = el("details", "release");
-          var s = el("summary");
-          s.appendChild(el("span", "release-title", r.title));
-          var meta = el("div", "meta");
-          meta.appendChild(el("span", "", fmtDate(r.date)));
-          if (r.type) meta.appendChild(el("span", "", r.type));
-          if (r.case) meta.appendChild(el("span", "", "Case: " + r.case));
-          s.appendChild(meta);
-          d.appendChild(s);
-          var body = el("div", "detail");
-          if (r.summary) body.appendChild(el("p", "", r.summary));
-          (r.body || []).forEach(function (para) { body.appendChild(el("p", "", para)); });
-          d.appendChild(body);
-          mount.appendChild(d);
-        });
+        if (full) {
+          full.textContent = "";
+          if (!items.length) full.appendChild(el("p", "empty", "No releases have been published yet."));
+          items.forEach(function (r) { full.appendChild(releaseNode(r, false)); });
+          if (location.hash) {
+            var t = document.getElementById(location.hash.slice(1));
+            if (t) t.scrollIntoView();
+          }
+        }
+        if (latest) {
+          latest.textContent = "";
+          if (!items.length) latest.appendChild(el("p", "empty", "No releases have been published yet."));
+          items.slice(0, CONFIG.latestOnHome).forEach(function (r) { latest.appendChild(releaseNode(r, true)); });
+        }
       })
       .catch(function () {
-        mount.textContent = "";
-        mount.appendChild(el("p", "empty", "Releases could not be loaded."));
+        [full, latest].forEach(function (m) {
+          if (!m) return;
+          m.textContent = "";
+          m.appendChild(el("p", "empty", "Releases could not be loaded."));
+        });
       });
   }
 
-  loadDockets();
+  if (document.getElementById("docket-status")) loadDockets();
   loadReleases();
 })();
