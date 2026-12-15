@@ -10,14 +10,13 @@
     ]
   },
   {
-    "id": "sample-judgment",
-    "date": "2026-12-10",
-    "type": "Judgment",
-    "case": "R-0001",
-    "title": "Sample release: judgment with a PDF attached",
-    "summary": "Attach one or more PDF files with the pdfs list. Put the files in the pdf folder.",
+    "id": "statement-appointment-zok",
+    "date": "2026-12-7",
+    "type": "Announcement",
+    "title": "Statement of President of the Reykjavík District Court 1onzok",
+    "summary": "The new District Court President thanks all members of the government for his appointment",
     "pdfs": [
-      { "title": "Judgment in case R-0001", "file": "pdf/sample-judgment.pdf", "size": "2 KB" }
+      { "title": "Statement 0001", "file": "pdf/Statement_zok_0001.pdf", "size": "126 KB" }
     ]
   }
 ]
