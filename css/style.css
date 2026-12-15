@@ -34,7 +34,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--crimson); outl
 .masthead-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2.5rem; padding-top: 1rem; padding-bottom: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: #fff; }
 .brand:hover { color: #fff; }
-.emblem { width: 2.75rem; height: 2.75rem; flex: none; }
+.emblem { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 3px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-name { font: 600 1.4rem/1.2 var(--serif); letter-spacing: .005em; }
 .brand-sub { font-size: .85rem; color: #9fb0bc; margin-top: .15rem; }
