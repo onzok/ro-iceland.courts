@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case archive | Héraðsdómur Reykjavíkur</title>
+  <meta name="description" content="Decided cases of the Reykjavík District Court of ro-Iceland.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="brand" href="index.html">
+        <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><clipPath id="rc"><circle cx="24" cy="24" r="23"/></clipPath></defs><g clip-path="url(#rc)"><rect width="48" height="48" fill="#02529c"/><rect x="13" width="8" height="48" fill="#fff"/><rect y="20" width="48" height="8" fill="#fff"/><rect x="15.5" width="3" height="48" fill="#c8102e"/><rect y="22.5" width="48" height="3" fill="#c8102e"/></g></svg>
+        <span class="brand-text">
+          <span class="brand-name">Héraðsdómur Reykjavíkur</span>
+          <span class="brand-sub">Reykjavík District Court, ro-Iceland</span>
+        </span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="dockets.html">Dockets</a>
+        <a href="archive.html" aria-current="page">Case archive</a>
+        <a href="releases.html">Public releases</a>
+        <a href="sources.html">Legal sources</a>
+        <a href="forms.html">Forms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Case archive</span></nav>
+      <h1>Case archive</h1>
+      <p class="lead">Decided cases from the Court's archive. Open a case to read its details, comments and attached files.</p>
+    </div>
+  </div>
+
+  <main id="main" class="wrap block">
+    <p id="archive-status" class="status" role="status">Loading the archive…</p>
+    <label class="filter"><span>Search the archive</span><input id="case-filter" type="search" placeholder="Case name or text from the case" autocomplete="off"></label>
+    <nav id="archive-jump" class="docket-jump" aria-label="Jump to a volume" hidden></nav>
+    <!-- Built by js/app.js from CONFIG.archives. Do not add case HTML here. -->
+    <div id="archive-grid" class="docket-grid archive-grid"></div>
+    <p class="more"><a href="https://trello.com/b/zn5Kh3Tq/reykjavik-district-court" rel="noopener">Open the full Trello board</a></p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-h">Héraðsdómur Reykjavíkur</p>
+        <p>District Court for the District of Reykjavík</p>
+        <p><a href="https://discord.gg/YTkWNBjr33">Reykjavík District Court Discord Server</a></p>
+      </div>
+      <div>
+        <p class="foot-h">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dockets.html">Dockets</a></li>
+          <li><a href="archive.html">Case archive</a></li>
+          <li><a href="releases.html">Public releases</a></li>
+          <li><a href="sources.html">Legal sources</a></li>
+          <li><a href="forms.html">Forms and templates</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Notice</p>
+        <p>This is a roleplay court in a Roblox nation. It is not connected to the real Icelandic judiciary.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
