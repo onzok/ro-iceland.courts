@@ -1,15 +1,5 @@
 [
   {
-    "id": "sample-announcement",
-    "date": "2026-12-14",
-    "type": "Announcement",
-    "title": "Sample release: replace this with your first announcement",
-    "summary": "Every entry in data/releases.json appears on the Public releases page, and the latest three also appear on the home page. Delete these samples before you go live.",
-    "body": [
-      "Add as many paragraphs as you like. Each text in the body list becomes one paragraph under \"Read the full text\"."
-    ]
-  },
-  {
     "id": "statement-appointment-zok",
     "date": "2026-12-7",
     "type": "Announcement",
