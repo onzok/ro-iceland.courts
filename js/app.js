@@ -12,7 +12,8 @@
     skipTopCards: 2,                                       // the first cards of each list are board formatting, not cases
     dockets: [
       { title: "Alexander Zok's Docket", match: "alexander zok" },
-      { title: "Jim Hacker's Docket", match: "jim hacker" }
+      { title: "Jim Hacker's Docket", match: "jim hacker" },
+      { title: "Sam Sung's Docket", match: "sam sung" }
     ],
     // The Case archive page works the same way. For a "Vol. 2 Case Archive" list, add a line here.
     archives: [
